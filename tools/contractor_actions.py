@@ -1,18 +1,20 @@
 """
-Contractor action tools — mutations on work items and outbound communications.
+Contractor action tools - mutations on work items and outbound communications.
 
 Tools:
-  send_estimate        — mark item as quoted and email the customer their quote link
-  email_client         — send a free-form email to the customer
-  accept_work          — set opStatus to approved
-  reject_work          — set opStatus to declined
-  update_work_price    — write a new price to a work item
-  add_contractor_note  — append or replace the contractor note on a work item
+  send_estimate        - mark item as quoted and email the customer their quote link
+  email_client         - send a free-form email to the customer
+  accept_work          - set opStatus to approved
+  reject_work          - set opStatus to declined
+  update_work_price    - write a new price to a work item
+  add_contractor_note  - append or replace the contractor note on a work item
 """
 
 import os
 import json
 import logging
+import urllib.request
+import urllib.error
 from db.supabase_client import (
     get_client,
     save_contractor_notes,
@@ -23,6 +25,8 @@ logger = logging.getLogger(__name__)
 RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '')
 RESEND_FROM_EMAIL = os.environ.get('RESEND_FROM_EMAIL', 'noreply@rivet.app')
 SITE_URL = os.environ.get('SITE_URL', '')
+NETLIFY_URL = os.environ.get('NETLIFY_URL', '')
+INTERNAL_SERVICE_KEY = os.environ.get('INTERNAL_SERVICE_KEY', '')
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -89,47 +93,46 @@ def _load_customer_email(work_item_id: int, business_id: str) -> str:
 # ── Callables ─────────────────────────────────────────────────────────────────
 
 def send_estimate(business_id: str, work_item_id: int, message: str = '') -> dict:
-    """Mark work item as quoted and email the customer their estimate."""
+    """Send a quote to the customer via the unified Netlify endpoint.
+
+    This calls the same endpoint the UI uses, ensuring consistent behavior:
+    secure quote token, branded email, proper status updates.
+    """
+    if not NETLIFY_URL:
+        return {'error': 'NETLIFY_URL not configured - cannot send estimate'}
+
+    # Look up the current price for this work item
     info = _load_customer_email(work_item_id, business_id)
     if isinstance(info, dict) and 'error' in info:
         return info
-
-    customer_email = info.get('email', '')
-    customer_name = info.get('customer_name', 'there')
-    title = info.get('title', 'your job')
     price = info.get('price')
+    if not price:
+        return {'error': 'No price set on this work item - cannot send estimate'}
 
-    # Update status to quoted
-    result = _update_work_item(work_item_id, business_id, {'op_status': 'quoted'})
-    if 'error' in result:
-        return result
+    payload = json.dumps({
+        'workItemId': work_item_id,
+        'businessId': business_id,
+        'approvedPrice': price,
+        'message': message or '',
+    }).encode()
 
-    # Email the customer
-    first_name = customer_name.split(' ')[0] if customer_name else 'there'
-    price_str = f'${price:,.0f}' if price else 'being finalized'
-    quote_url = f'{SITE_URL}/quote/{work_item_id}' if SITE_URL else ''
+    headers = {'Content-Type': 'application/json'}
+    if INTERNAL_SERVICE_KEY:
+        headers['x-service-key'] = INTERNAL_SERVICE_KEY
 
-    body_lines = [
-        f'<p>Hi {first_name},</p>',
-        f'<p>Your estimate for <strong>{title}</strong> is ready.</p>',
-        f'<p>Estimated price: <strong>{price_str}</strong></p>',
-    ]
-    if message:
-        body_lines.append(f'<p>{message}</p>')
-    if quote_url:
-        body_lines.append(
-            f'<p><a href="{quote_url}" style="background:#2e7d5a;color:#fff;padding:10px 20px;'
-            f'border-radius:8px;text-decoration:none;display:inline-block;">View Your Estimate</a></p>'
-        )
-    body_lines.append('<p>Reply to this email with any questions.</p>')
-
-    email_result = _send_email(
-        to=customer_email,
-        subject=f'Your estimate is ready - {title}',
-        html=''.join(body_lines),
+    req = urllib.request.Request(
+        f'{NETLIFY_URL}/api/send-work-item-quote',
+        data=payload,
+        headers=headers,
+        method='POST',
     )
-
-    return {**result, 'email': email_result, 'customer_email': customer_email}
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read())
+            return {'ok': True, **data}
+    except urllib.error.HTTPError as e:
+        body = e.read().decode()[:200] if hasattr(e, 'read') else ''
+        return {'error': f'Send quote failed: HTTP {e.code} - {body}'}
 
 
 def email_client(business_id: str, work_item_id: int, subject: str, body: str) -> dict:
@@ -187,7 +190,7 @@ def update_work_price(business_id: str, work_item_id: int, new_price: float, rea
                 .execute()
             )
             existing = res.data.get('contractor_notes') or ''
-            note = f'Price changed to ${new_price:,.0f} — reason: {reason_code}'
+            note = f'Price changed to ${new_price:,.0f} - reason: {reason_code}'
             combined = f'{existing}\n{note}'.strip() if existing else note
             save_contractor_notes(work_item_id, business_id, combined)
         except Exception:
