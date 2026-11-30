@@ -11,8 +11,8 @@ from db.supabase_client import get_business_settings, update_business_settings
 # Maps individual setting keys to the Settings screen + section that owns them.
 # Used to emit a navigate hint so the UI opens the right panel after an update.
 _SETTING_SECTION = {
-    'weeklyGoal':          ('Settings', 'Goals & Capacity'),
-    'weeklyHours':         ('Settings', 'Goals & Capacity'),
+    'weeklyGoal':          ('Settings', 'Profitability Planner'),
+    'weeklyHours':         ('Settings', 'Profitability Planner'),
     'minimumHourlyRate':   ('Settings', 'Pricing & Costs'),
     'minimumPrice':        ('Settings', 'Pricing & Costs'),
     'helperRate':          ('Settings', 'Pricing & Costs'),
@@ -85,7 +85,7 @@ NAVIGATE_SETTINGS_TOOL = {
         'Use this when a contractor asks where to find a setting, how to configure '
         'something, or wants to be taken to a specific settings panel — without '
         'making any changes yet. '
-        'Valid sections: Business, Goals & Capacity, Pricing & Costs, Advanced Engine, '
+        'Valid sections: Business, Profitability Planner, Pricing & Costs, Advanced Engine, '
         'Quote Form, Service Area.'
     ),
     'input_schema': {

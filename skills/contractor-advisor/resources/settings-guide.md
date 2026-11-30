@@ -4,7 +4,7 @@ Reference for every configurable setting. Use this to explain settings to contra
 
 ---
 
-## Goals & Capacity
+## Profitability Planner
 
 ### weeklyGoal
 **What it is:** The dollar amount of contribution profit the contractor wants to earn each week.
