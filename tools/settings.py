@@ -34,7 +34,9 @@ _ALLOWED_KEYS = set(_SETTING_SECTION.keys())
 def get_settings(business_id: str) -> dict:
     """Return the current values of all configurable business settings."""
     settings = get_business_settings(business_id)
-    return {k: settings[k] for k in _ALLOWED_KEYS if k in settings}
+    result = {k: settings[k] for k in _ALLOWED_KEYS if k in settings}
+    result['_navigate'] = {'screen': 'Settings', 'section': 'Business'}
+    return result
 
 
 def update_settings(business_id: str, updates: dict) -> dict:
