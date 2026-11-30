@@ -42,7 +42,7 @@ JOBS = [
         "scope_analysis": {"readyToQuote": True, "questions": [], "context": "Customer supplying vanity. Standard install, shutoff valves accessible. Ready to quote."},
     },
     {
-        "title": "Drywall patch and paint — living room wall",
+        "title": "Drywall patch and paint - living room wall",
         "description": "Large hole in living room drywall from moving furniture. About 12x12 inches. Needs patching, mudding, sanding, and paint matched to existing wall.",
         "customer_name": "Amy Chen", "email": "amychen22@gmail.com", "phone": "555-782-3391",
         "address": "56 Willowbrook Ct, Austin, TX 78731", "location": "Austin, TX",
@@ -54,7 +54,7 @@ JOBS = [
         "reasons": ["Paint matching adds time", "Acceptable margin at this price", "Consider $320 for better hourly"],
     },
     {
-        "title": "Wood fence repair — 3 damaged sections",
+        "title": "Wood fence repair - 3 damaged sections",
         "description": "Three sections of my wood privacy fence blew down in a storm. Posts are still in ground, just need new pickets and rails. About 30 feet total.",
         "customer_name": "Carlos Rivera", "email": "crivera@outlook.com", "phone": "555-412-9900",
         "address": "905 Elm Street, Austin, TX 78704", "location": "Austin, TX",
@@ -80,7 +80,7 @@ JOBS = [
         "contractor_notes": "Sent estimate 11/9. Customer is comparing quotes.",
     },
     {
-        "title": "Ceiling fan installation — 3 rooms",
+        "title": "Ceiling fan installation - 3 rooms",
         "description": "Install 3 ceiling fans in bedrooms. Existing light fixtures are there, just swapping to fans. Customer has the fans.",
         "customer_name": "Robert Nguyen", "email": "rnguyen@workmail.com", "phone": "555-543-8872",
         "address": "7 Sage Meadow Dr, Austin, TX 78749", "location": "Austin, TX",
@@ -107,7 +107,7 @@ JOBS = [
         "contractor_notes": "Derek confirmed Friday morning works. Need to bring stud finder and drywall anchors.",
     },
     {
-        "title": "Exterior door installation — front entry",
+        "title": "Exterior door installation - front entry",
         "description": "Replace front entry door. Customer has new door already. Old door needs to be removed, new pre-hung door installed, weather stripping and caulking included.",
         "customer_name": "Janet Kowalski", "email": "jkowalski@email.com", "phone": "555-234-0012",
         "address": "2401 Pecan Grove Rd, Austin, TX 78758", "location": "Austin, TX",
@@ -144,7 +144,7 @@ JOBS = [
         "preferred_date": (datetime.now(timezone.utc) - timedelta(days=2)).date().isoformat(),
         "cost_breakdown": [{"label": "Materials", "value": "$10"}, {"label": "Travel", "value": "$44"}],
         "reasons": ["Below minimum job value", "Travel cost eats margin"],
-        "contractor_notes": "Passed — not worth the trip.",
+        "contractor_notes": "Passed - not worth the trip.",
         "created_at": (datetime.now(timezone.utc) - timedelta(days=4)).isoformat(),
     },
 ]
