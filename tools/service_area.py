@@ -49,7 +49,6 @@ def get_service_area(business_id: str) -> dict:
         'excludedZips': config.get('excludedZips', []),
         'unavailableZips': config.get('unavailableZips', []),
         'updatedAt': config.get('updatedAt', ''),
-        '_navigate': {'screen': 'Settings', 'section': 'Service Area'},
     }
 
 
