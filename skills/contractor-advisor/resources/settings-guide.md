@@ -206,10 +206,61 @@ Service area is managed separately from business settings. Use `get_service_area
 ---
 
 ### unavailableZips
-**What it is:** ZIPs that are temporarily paused. Customers see "we're not currently servicing your area — check back soon" instead of a flat rejection.
+**What it is:** ZIPs that are temporarily paused. Customers see "we're not currently servicing your area - check back soon" instead of a flat rejection.
 
 **How Rivet uses it:** A softer block. Good for seasonal coverage gaps or areas where you're temporarily at capacity.
 
 **How to explain it:** "Use unavailable instead of excluded when you plan to come back to that area. The message customers see is friendlier."
 
-**Key:** `unavailableZips` (array) — use `addUnavailableZips` / `removeUnavailableZips`
+**Key:** `unavailableZips` (array) - use `addUnavailableZips` / `removeUnavailableZips`
+
+---
+
+## Integrations
+
+### stripeEnabled
+**What it is:** Whether Stripe payment collection is enabled for this business.
+
+**How Rivet uses it:** When enabled, quotes can collect deposits from customers via credit card. When disabled, quotes are simple email-based acceptance with no payment collection.
+
+**Key:** `stripeEnabled` (boolean)
+
+---
+
+### requireDeposit
+**What it is:** Whether customers must pay a deposit to accept a quote.
+
+**How Rivet uses it:** When enabled, the customer-facing quote page shows a Stripe payment form. The job moves to "approved" only after the deposit is paid. When disabled, customers can accept quotes with one click.
+
+**Key:** `requireDeposit` (boolean)
+
+---
+
+### depositPercent
+**What it is:** What percentage of the quoted price is required as an upfront deposit.
+
+**How Rivet uses it:** Applied to the customer-facing price when creating the payment intent. Remaining balance is due after service.
+
+**Typical range:** 25% to 50%.
+
+**Key:** `depositPercent` (number, percent - e.g. 50 for 50%)
+
+---
+
+### ccFeeMarkupEnabled
+**What it is:** Whether to automatically add credit card processing fees to customer-facing quotes.
+
+**How Rivet uses it:** When a quote is sent, the customer-facing price is increased by the markup percentage. The contractor's internal price stays the same, so their margin is protected from card fees.
+
+**Key:** `ccFeeMarkupEnabled` (boolean)
+
+---
+
+### ccFeeMarkupPercent
+**What it is:** The percentage added to quotes to cover credit card processing fees.
+
+**How Rivet uses it:** Applied when sending a quote. E.g., contractor's price is $280, markup is 3%, customer sees $288.40.
+
+**Typical range:** 2.9% to 3.5% depending on Stripe plan.
+
+**Key:** `ccFeeMarkupPercent` (number, percent - e.g. 3 for 3%)

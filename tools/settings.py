@@ -25,6 +25,11 @@ _SETTING_SECTION = {
     'phone':               ('Settings', 'Business'),
     'email':               ('Settings', 'Business'),
     'homeBaseAddress':     ('Settings', 'Business'),
+    'stripeEnabled':       ('Settings', 'Integrations'),
+    'requireDeposit':      ('Settings', 'Integrations'),
+    'depositPercent':      ('Settings', 'Integrations'),
+    'ccFeeMarkupEnabled':  ('Settings', 'Integrations'),
+    'ccFeeMarkupPercent':  ('Settings', 'Integrations'),
 }
 
 # Keys the agent is allowed to read and write
