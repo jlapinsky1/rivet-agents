@@ -102,6 +102,10 @@ async def agent_router(request: Request):
 
         # Build agent message
         lines = [f"Job: {item['title']}"]
+        lines.append(
+            "Interpretation rule: contractor follow-up notes are the most recent correction to scope. "
+            "If they narrow or update prior customer wording, prioritize those notes unless they explicitly add new uncertainty."
+        )
         if item.get('description'):
             lines.append(f"Customer description: {item['description']}")
         notes = item.get('customer_notes')
