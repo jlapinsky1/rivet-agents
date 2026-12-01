@@ -218,6 +218,34 @@ Service area is managed separately from business settings. Use `get_service_area
 
 ## Integrations
 
+Payments settings live in Settings, Integrations. The screen is titled Payments.
+
+### What Rivet controls vs what Stripe controls
+
+Customer charges are direct charges on the contractor's connected Stripe account. The money lands in their Stripe balance, not in a Rivet account. Rivet keeps 1% of each charge as an application fee. Stripe's own card fee (about 2.9% + 30¢) also comes out of that same Stripe balance. Rivet does not set Stripe's processing rate.
+
+If the 1% collected in a calendar month is under $99, Rivet sends one invoice from the Rivet platform Stripe account for the difference, due in 7 days. Stripe emails that invoice. If the 1% already covers $99, nothing else is billed. That invoice is not a customer job invoice, and the contractor cannot restyle it from their own Stripe invoice template.
+
+**Rivet controls these. They are in Settings, Integrations, and the agent can read and update them:**
+
+- Connecting or disconnecting Stripe. Connect sends the contractor to Stripe to verify their business. Rivet cannot finish Stripe's identity checks for them.
+- Require a deposit before a customer can accept an estimate (`requireDeposit`).
+- Deposit percentage of the quoted price (`depositPercent`). The rest is billed after the work with Send Invoice, which charges only the remaining balance.
+- Card-fee markup (`ccFeeMarkupEnabled`, `ccFeeMarkupPercent`). This raises the price the customer sees on the estimate so the contractor can cover Stripe's processing fee. It does not change what Stripe actually charges.
+- The estimate email, the quote page, and the Send Invoice payment link. Rivet writes those. They are not Stripe invoice templates.
+
+**Stripe controls these. They are in the contractor's own Stripe Dashboard (dashboard.stripe.com), on the account they connected. Rivet has no toggle and cannot change them:**
+
+- Payment methods. Apple Pay, Google Pay, Link, cards, and bank payments are toggles under Settings, Payment methods. Checkout shows whatever that account has turned on.
+- Invoice template. Layout, footer, memo, and custom fields for invoices created in Stripe are under Settings, Invoices (Invoice template). That template does not change the Rivet estimate email.
+- Checkout and receipt branding. Logo, icon, and colors are under Settings, Branding. Receipt emails are Stripe's, turned on in the same Stripe settings.
+- Bank account, payout schedule, and when funds leave Stripe for their bank.
+- Refunds and disputes. Issue those in the Stripe Dashboard. Rivet has no refund button.
+- Statement descriptor (the name on the customer's card statement).
+- Tax, fraud rules, and saved customer cards inside Stripe.
+
+When a contractor asks for one of the Stripe items, tell them to open their Stripe Dashboard and name the settings area. Do not offer to change it from Rivet, and do not open Integrations as if the toggle is there.
+
 ### stripeEnabled
 **What it is:** Whether Stripe payment collection is enabled for this business.
 

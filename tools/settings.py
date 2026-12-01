@@ -91,7 +91,10 @@ NAVIGATE_SETTINGS_TOOL = {
         'something, or wants to be taken to a specific settings panel — without '
         'making any changes yet. '
         'Valid sections: Business, Profitability Planner, Pricing & Costs, Advanced Engine, '
-        'Quote Form, Service Area.'
+        'Quote Form, Service Area, Integrations. '
+        'Integrations is the Payments screen (Stripe connect, deposits, card-fee markup). '
+        'Do not use it for things the contractor changes in their own Stripe Dashboard, '
+        'such as Apple Pay, invoice templates, branding, payouts, or refunds.'
     ),
     'input_schema': {
         'type': 'object',
