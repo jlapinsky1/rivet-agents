@@ -44,7 +44,7 @@ JOBS = [
     {
         "title": "Drywall patch and paint - living room wall",
         "description": "Large hole in living room drywall from moving furniture. About 12x12 inches. Needs patching, mudding, sanding, and paint matched to existing wall.",
-        "customer_name": "Amy Chen", "email": "amychen22@gmail.com", "phone": "555-782-3391",
+        "customer_name": "Amy Chen", "email": "jonathanlapinsky1@gmail.com", "phone": "555-782-3391",
         "address": "56 Willowbrook Ct, Austin, TX 78731", "location": "Austin, TX",
         "op_status": "needs_review", "recommendation": "take_at_price", "confidence": 70,
         "price": 280, "profit": 155, "costs": 125, "hours": "2-4 hrs", "hours_num": 3.0,

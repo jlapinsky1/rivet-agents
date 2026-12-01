@@ -56,7 +56,7 @@ Conversational agent accessible via `POST /chat` (SSE streaming). Helps contract
 | `refresh_scope` | `tools/agent_tasks.py` | Run job-advisor, update scope_analysis |
 | `price_materials` | `tools/agent_tasks.py` | Run material-pricer, update BOM |
 | `re_estimate_job` | `tools/agent_tasks.py` | Call re-estimate Netlify fn, refresh price/rec |
-| `send_estimate` | `tools/contractor_actions.py` | Mark quoted + email customer |
+| `send_estimate` | `tools/contractor_actions.py` | Send quote via unified Netlify endpoint (send-work-item-quote) |
 | `email_client` | `tools/contractor_actions.py` | Free-form email to customer via Resend |
 | `accept_work` | `tools/contractor_actions.py` | Set opStatus to approved |
 | `reject_work` | `tools/contractor_actions.py` | Set opStatus to declined |
@@ -139,7 +139,7 @@ tools/
   work_items.py               — Supabase reads: list + detail
   contractor_actions.py       — mutations: send estimate, email, accept, reject, price, note
   agent_tasks.py              — invoke other agents: refresh_scope, price_materials, re_estimate_job
-  settings.py                 — read/write businesses.settings JSONB (allowed-key whitelist)
+  settings.py                 — read/write businesses.settings JSONB (allowed-key whitelist, includes Integrations keys)
   service_area.py             — read/write service area config via Netlify agent endpoint
 
 runtime/
@@ -171,6 +171,16 @@ app.py                        — FastAPI entry point, task router, /chat SSE en
 | `EXA_API_KEY` | Yes | Exa AI search (material pricing) |
 | `RESEND_API_KEY` | Yes | Email sending (send_estimate, email_client tools) |
 | `RESEND_FROM_EMAIL` | Yes | Sender address for outbound emails |
-| `SITE_URL` | Yes | Base URL for quote links in estimate emails |
-| `NETLIFY_URL` | Yes | Rivet Netlify deploy URL (re_estimate_job tool calls back to it) |
+| `SITE_URL` | Yes | Base URL for quote links in estimate emails (https://myrivet.io) |
+| `NETLIFY_URL` | Yes | Rivet Netlify deploy URL (re_estimate_job + send_estimate call back to it) |
+| `INTERNAL_SERVICE_KEY` | Yes | Shared auth key for agent-to-Netlify function calls |
 | `PORT` | No | Server port (default 8000) |
+
+## Integration with Rivet Frontend
+
+The agent service calls back to Netlify functions for actions that need to be unified across UI and agent:
+
+- **send_estimate** calls `NETLIFY_URL/api/send-work-item-quote` with `INTERNAL_SERVICE_KEY` auth. This ensures quotes sent by the agent use the same code path as quotes sent from the UI (same token generation, same email template, same CC fee markup).
+- **re_estimate_job** calls `NETLIFY_URL/api/re-estimate` to run the deterministic estimation pipeline.
+
+The agent never stores Stripe keys or sends emails directly. All payment and email logic lives in Netlify functions.
