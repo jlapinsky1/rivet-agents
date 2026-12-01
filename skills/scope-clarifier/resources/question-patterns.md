@@ -168,3 +168,6 @@ Use when the job type is unclear, the description is very short, or it covers mu
 
 **Contractor follow-up notes are present:**
 Re-assess readiness first. The notes may answer the original questions. Only ask what is still unresolved.
+
+**Contractor follow-up narrows the work clearly:**
+If notes say the customer only wants a specific limited scope (for example "just one board replaced"), and no structural uncertainty is mentioned, mark readyToQuote=true and ask zero questions.
