@@ -94,7 +94,8 @@ NAVIGATE_SETTINGS_TOOL = {
         'Quote Form, Service Area, Integrations. '
         'Integrations is the Payments screen (Stripe connect, deposits, card-fee markup). '
         'Do not use it for things the contractor changes in their own Stripe Dashboard, '
-        'such as Apple Pay, invoice templates, branding, payouts, or refunds.'
+        'such as invoice templates, branding, payouts, or refunds. '
+        'Do not tell them to add payment methods. Connecting Stripe is enough.'
     ),
     'input_schema': {
         'type': 'object',

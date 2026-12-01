@@ -224,7 +224,9 @@ Payments settings live in Settings, Integrations. The screen is titled Payments.
 
 Customer charges are direct charges on the contractor's connected Stripe account. The money lands in their Stripe balance, not in a Rivet account. Rivet keeps 1% of each charge as an application fee. Stripe's own card fee (about 2.9% + 30¢) also comes out of that same Stripe balance. Rivet does not set Stripe's processing rate.
 
-If the 1% collected in a calendar month is under $99, Rivet sends one invoice from the Rivet platform Stripe account for the difference, due in 7 days. Stripe emails that invoice. If the 1% already covers $99, nothing else is billed. That invoice is not a customer job invoice, and the contractor cannot restyle it from their own Stripe invoice template.
+Connecting Stripe is the whole billing setup. There is no second payment method to add in Rivet, and they do not need to turn on Apple Pay or anything else for Rivet to bill. Customer payments and Rivet's fee both run through the connected account.
+
+Each month Stripe emails them a billing breakdown. It shows the 1% already collected that month. If that was under $99, the email is an invoice for the difference, due in 7 days, from the Rivet platform Stripe account. The line reads as the $99 minimum less the transaction fees already collected. If the 1% already covered $99, nothing else is billed. That email is Rivet's fee, not a customer job invoice, and they cannot restyle it from their own Stripe invoice template.
 
 **Rivet controls these. They are in Settings, Integrations, and the agent can read and update them:**
 
@@ -236,7 +238,7 @@ If the 1% collected in a calendar month is under $99, Rivet sends one invoice fr
 
 **Stripe controls these. They are in the contractor's own Stripe Dashboard (dashboard.stripe.com), on the account they connected. Rivet has no toggle and cannot change them:**
 
-- Payment methods. Apple Pay, Google Pay, Link, cards, and bank payments are toggles under Settings, Payment methods. Checkout shows whatever that account has turned on.
+- Payment methods, only if they ask. Apple Pay, Google Pay, Link, cards, and bank payments are toggles under Settings, Payment methods. They do not need to change these. Connecting Stripe is enough for Rivet billing. Checkout shows whatever that account already has turned on.
 - Invoice template. Layout, footer, memo, and custom fields for invoices created in Stripe are under Settings, Invoices (Invoice template). That template does not change the Rivet estimate email.
 - Checkout and receipt branding. Logo, icon, and colors are under Settings, Branding. Receipt emails are Stripe's, turned on in the same Stripe settings.
 - Bank account, payout schedule, and when funds leave Stripe for their bank.
